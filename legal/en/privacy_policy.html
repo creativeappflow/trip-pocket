@@ -9,21 +9,47 @@
 <body>
     <div class="container">
         <h1>Trip Pocket Privacy Policy</h1>
-        <p class="date">Effective Date: March 17, 2026</p>
+        <p class="date">Last updated: November 29, 2026 (previous effective date: March 17, 2026)</p>
         <p>Trip Pocket ("the App") values your privacy and protects personal information in accordance with applicable laws.</p>
         <h2>1. Information We Collect</h2>
-        <table><tr><th>Data</th><th>Purpose</th><th>Storage</th></tr><tr><td>Location (GPS)</td><td>Attach current location to expense records for travel context</td><td>Local device DB</td></tr><tr><td>Trip/Exchange/Expense records</td><td>Core app features (exchange rate calculation, expense tracking, settlement)</td><td>Local device DB</td></tr></table>
-        <h2>2. Data Storage</h2>
-        <ul><li>All data is stored <strong>locally on your device only</strong>.</li><li>We do not transmit or store personal data on external servers.</li><li>Uninstalling the app deletes all data permanently.</li></ul>
+        <table><tr><th>Item</th><th>Purpose</th><th>Where it is stored</th></tr><tr><td>Account information (optional): email address, password</td><td>Sign-in, authentication, syncing across devices</td><td>If you sign in: the authentication service (Supabase). Passwords are stored encrypted</td></tr><tr><td>Trip / exchange / expense records (amounts, currencies, categories, memos, dates, payment methods, etc.)</td><td>Core app features (exchange rate calculation, expense management, settlement)</td><td>Local database on your device. If you sign in and use sync, also on our server (Supabase)</td></tr><tr><td>Location (GPS, optional)</td><td>Saves your current location with an expense to enrich your trip record</td><td>Local database on your device. If you use sync, also on our server</td></tr><tr><td>Group trip information: participant names, invite codes, email entered when inviting</td><td>Managing trip members and invitations</td><td>Local database and our server. Shared with the participants of the same trip</td></tr><tr><td>Push notification information: device token, platform, language</td><td>Sending invitation and trip notifications</td><td>Our server and Google Firebase Cloud Messaging</td></tr><tr><td>Purchase information (Pro): product ID, purchase token</td><td>Verifying Pro entitlement</td><td>Our server. Payment details such as cards are handled by Google Play; neither the app nor the operator receives them</td></tr><tr><td>Advertising information such as the advertising ID (free users)</td><td>Showing ads</td><td>Collected and processed on your device by Google AdMob</td></tr></table>
+        <h2>2. Storage and Processing of Personal Information</h2>
+        <ul><li>If you use the app without signing in, your trip and expense records are stored <strong>only on your device (locally)</strong> and are not sent to a server.</li><li>If you sign in and use sync, the same records are stored on a <strong>cloud server (Supabase, server location: Tokyo, Japan)</strong> to support multiple devices and group trip sharing.</li><li>Communication with the server is encrypted (HTTPS), and access to server data is restricted so that only you and the participants you invited can view it.</li><li>Participants who accept an invitation to a group trip can view that trip's records, and anyone with the view code (PIN) can view it read-only.</li><li>Deleting the app removes the data on your device. For data stored on the server, see "Retention and Deletion" below.</li></ul>
         <h2>3. App Permissions</h2>
-        <table><tr><th>Permission</th><th>Purpose</th><th>Required</th></tr><tr><td>Location (ACCESS_FINE_LOCATION)</td><td>Save current location with expense records</td><td>Optional</td></tr><tr><td>Internet (INTERNET)</td><td>Load country background images</td><td>Optional</td></tr><tr><td>Media Images (READ_MEDIA_IMAGES)</td><td>Share report images</td><td>Optional</td></tr></table>
-        <h2>4. Third-Party Services</h2>
-        <p>We do not share personal data with third parties.</p>
-        <h2>5. Data Retention & Deletion</h2>
-        <ul><li>All data is stored locally and automatically deleted when you uninstall the app.</li><li>You can manually delete all data at any time via Settings > "Delete All Data".</li></ul>
-        <h2>6. Children's Privacy</h2>
+        <table><tr><th>Permission</th><th>Purpose</th><th>Required</th></tr><tr><td>Location (ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)</td><td>Save current location when recording an expense</td><td>Optional</td></tr><tr><td>Internet (INTERNET)</td><td>Exchange rates, sign-in and sync, push notifications, ads, country background images</td><td>Needed for some features</td></tr><tr><td>Notifications</td><td>Invitation and trip notifications, first-expense reminders</td><td>Optional</td></tr><tr><td>Receive boot completed (RECEIVE_BOOT_COMPLETED)</td><td>Restore scheduled notifications after a reboot</td><td>Optional (if notifications are used)</td></tr></table>
+        <h2>4. Diagnostic &amp; Usage Statistics Data (Firebase Crashlytics + Analytics)</h2>
+        <p>To improve app stability, we use Google Firebase Crashlytics to automatically collect:</p>
+        <ul>
+            <li>Stack traces when the app crashes</li>
+            <li>Device model, OS version, app version</li>
+            <li>Crash timestamp</li>
+        </ul>
+        <p>This data <strong>does not include personally identifiable information (email, name, address, location coordinates, expense records, memos).</strong></p>
+        <p>If you use the "Send error log" menu in Settings, device info (app version, OS, model) and anonymized error logs are sent through your chosen email/share app. This requires your explicit action.</p>
+        <p>We also use Google Firebase Analytics to automatically collect the following anonymous statistics:</p>
+        <ul>
+            <li>Screen navigation records (which screens were visited)</li>
+            <li>Approximate country/region (IP-based — not precise location)</li>
+            <li>Device language and timezone</li>
+            <li>Session duration and app usage frequency</li>
+        </ul>
+        <p>This usage statistics data also <strong>does not include personally identifiable information (email, name, precise location coordinates, expense records, memos).</strong></p>
+        <p>For details: <a href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a></p>
+        <h2>5. Operator Access to Data</h2>
+        <p>To operate the service, respond to errors, check data integrity (sync, exchange rates, settlement calculations) and handle inquiries, the operator may view records stored on the server within a limited scope.</p>
+        <ul><li>Only the operator (the developer) views the data, and it is not provided or sold to third parties.</li><li>When viewing, identifying information such as email addresses is masked and location data is not retrieved.</li><li>Trip and participant names and memos are viewed only when needed to investigate a problem.</li></ul>
+        <h2>6. Disclosure to Third Parties and Processors (International Transfers)</h2>
+        <p>Except for the processors listed below, the app does not provide or sell your personal information to third parties (except where required by law). The companies below are located abroad, so personal information is transferred overseas. Transfers take place over the network (HTTPS) when you use the service, and the retention period is the period you use the service or until you request deletion.</p>
+        <table><tr><th>Processor</th><th>Task</th><th>Data transferred</th><th>Country</th></tr><tr><td>Supabase Inc.</td><td>Sign-in (authentication), data storage and sync</td><td>Account information, trip/expense/exchange records, location, participant information, push token, purchase information</td><td>Server location: Japan (Tokyo); company: United States</td></tr><tr><td>Google LLC (Firebase)</td><td>Crash diagnostics, usage statistics, push notifications</td><td>Diagnostic and usage statistics, push token</td><td>United States and others</td></tr><tr><td>Google LLC (AdMob)</td><td>Showing ads</td><td>Advertising ID, etc.</td><td>United States and others</td></tr><tr><td>Google LLC (Google Play)</td><td>In-app purchases</td><td>Purchase information</td><td>United States and others</td></tr></table>
+        <p>Privacy policies of each company: Supabase <a href="https://supabase.com/privacy">https://supabase.com/privacy</a> · Google <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></p>
+        <h2>7. Retention and Deletion</h2>
+        <ul><li>Data on your device is deleted when you delete the app, and you can delete it at any time with "Delete all data" in Settings.</li><li>"Delete all data" marks records as deleted and syncs that change. Records marked as deleted may remain on the server with a deletion flag; if you ask us at the email below, we will permanently delete them without delay.</li><li>You can ask us by email to delete your account and server data, and we will delete it without delay after verifying your identity.</li><li>Information that must be kept under applicable law is retained for the required period.</li></ul>
+        <h2>8. Your Rights</h2>
+        <p>You may request access to, correction of, deletion of, or suspension of the processing of your personal information at any time. Please contact us at the email below.</p>
+        <ul><li>You can turn off location and notification permissions in your device settings.</li><li>You can change ad personalization in your device's ad settings.</li></ul>
+        <h2>9. Children's Privacy</h2>
         <p>The app does not knowingly collect personal information from children under 14.</p>
-        <h2>7. Changes to This Policy</h2>
+        <h2>10. Changes to This Policy</h2>
         <p>If this policy is updated, we will notify you through app updates or this page.</p>
         <div class="contact"><h3>Contact</h3><p>Email: <strong>creative.appflow@gmail.com</strong></p></div>
     </div>
